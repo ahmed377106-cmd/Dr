@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحليل اتفاقية الشراكة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony -->
+    <!-- Application Structure Plan: تم تصميم التطبيق كهيكل لوحة معلومات من صفحة واحدة مقسمة إلى أقسام مواضيعية: نظرة عامة، تفاصيل الاستثمار، الأطراف المعنية، الإجراءات، والشروط الرئيسية. تم اختيار هذا الهيكل لتفكيك وثيقة قانونية معقدة إلى مكونات سهلة الفهم. يبدأ المستخدم بنظرة عامة عالية المستوى، ثم يتعمق في التفاصيل المالية، ويتعرف على الأطراف، ويفهم الإجراءات والشروط عبر عناصر تفاعلية. هذا النهج يعطي الأولوية لسهولة الاستخدام وفهم البيانات الرئيسية بدلاً من العرض الخطي الأصلي للوثيقة. -->
+    <!-- Visualization & Content Choices: 1. نظرة عامة: الهدف - إعلام. الطريقة - بطاقات إحصائية (HTML/Tailwind) لعرض البيانات الرئيسية بسرعة. 2. تفاصيل الاستثمار: الهدف - مقارنة وتوضيح. الطريقة - مخطط دائري (Chart.js) لتوضيح نسب الدفعات المالية المختلفة، مما يسهل فهم التوزيع المالي. 3. الأطراف المعنية: الهدف - مقارنة. الطريقة - تصميم من عمودين (HTML/Flexbox) لعرض معلومات الطرفين جنبًا إلى جنب. 4. الإجراءات: الهدف - تنظيم. الطريقة - قائمة مرقمة ومنسقة (HTML/Tailwind) لتوضيح تسلسل الخطوات. 5. الشروط الرئيسية: الهدف - تنظيم وإعلام. الطريقة - نظام تبويبات تفاعلي (HTML/JS) لتقسيم النصوص القانونية الطويلة إلى أجزاء قابلة للاستيعاب، مما يمنع إرهاق المستخدم. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #fdfcf9;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .tab-button.active {
+            border-color: #2c7a7b;
+            color: #2c7a7b;
+            background-color: #e6fffa;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-teal-800">اتفاقية شراكة استثمارية</h1>
+            <div class="hidden md:flex space-x-8 space-x-reverse">
+                <a href="#overview" class="text-gray-600 hover:text-teal-700">نظرة عامة</a>
+                <a href="#investment" class="text-gray-600 hover:text-teal-700">الاستثمار</a>
+                <a href="#parties" class="text-gray-600 hover:text-teal-700">الأطراف</a>
+                <a href="#procedures" class="text-gray-600 hover:text-teal-700">الإجراءات</a>
+                <a href="#terms" class="text-gray-600 hover:text-teal-700">الشروط الرئيسية</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section id="overview" class="text-center mb-16 scroll-mt-24">
+            <h2 class="text-3xl font-bold mb-4 text-teal-900">نظرة عامة على الاتفاقية</h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-8">
+                هذا التطبيق يقدم تحليلاً تفاعلياً لاتفاقية الشراكة لتمويل مشاريع استثمارية في مجالات الطاقة المتجددة والبنية التحتية. تهدف الواجهة إلى تبسيط البنود الرئيسية وتوضيح التفاصيل المالية والأطراف المعنية بشكل مرئي وسهل.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-teal-500">
+                    <h3 class="font-bold text-lg mb-2 text-gray-700">قيمة الاستثمار الإجمالية</h3>
+                    <p class="text-3xl font-bold text-teal-800">€ 5,000,000,000</p>
+                    <p class="text-gray-500">خمسة مليارات يورو</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-teal-500">
+                    <h3 class="font-bold text-lg mb-2 text-gray-700">تاريخ الاتفاقية</h3>
+                    <p class="text-3xl font-bold text-teal-800">25 أغسطس 2025</p>
+                    <p class="text-gray-500">مدة الاستثمار: 5 أسابيع</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-teal-500">
+                    <h3 class="font-bold text-lg mb-2 text-gray-700">طريقة التحويل</h3>
+                    <p class="text-3xl font-bold text-teal-800">SWIFT MT103</p>
+                    <p class="text-gray-500">تحويل نقدي سلكي</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="investment" class="mb-16 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-center mb-4 text-teal-900">تفاصيل الاستثمار</h2>
+            <p class="text-lg text-gray-600 text-center max-w-3xl mx-auto mb-8">
+                يتم تحويل مبلغ الاستثمار الإجمالي على دفعات محددة. يوضح الرسم البياني أدناه توزيع هذه الدفعات. الهدف الأساسي من التمويل هو دعم مشاريع الطاقة النظيفة، إدارة النفايات، وتطوير البنية التحتية.
+            </p>
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <div class="chart-container">
+                    <canvas id="investmentChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="parties" class="mb-16 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-center mb-8 text-teal-900">الأطراف المعنية</h2>
+             <p class="text-lg text-gray-600 text-center max-w-3xl mx-auto mb-8">
+                توضح هذه الاتفاقية العلاقة بين طرفين رئيسيين: المستثمر (المرسل) والمطور (المستقبل). يقدم هذا القسم نظرة مقارنة على التفاصيل الرئيسية لكل طرف كما ورد في الوثيقة.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold mb-4 border-b-2 border-teal-200 pb-2">الطرف أ: المستثمر/المرسل</h3>
+                    <div class="space-y-3 text-gray-700">
+                        <p><strong class="font-semibold">الاسم:</strong> SIAM COMMERCIAL BANK PCL</p>
+                        <p><strong class="font-semibold">الممثل:</strong> Mr. Claude Asiane</p>
+                        <p><strong class="font-semibold">المنصب:</strong> CEO</p>
+                        <p><strong class="font-semibold">البنك:</strong> DEUTSCHE BANK AG, Germany</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold mb-4 border-b-2 border-teal-200 pb-2">الطرف ب: المطور/المستقبل</h3>
+                    <div class="space-y-3 text-gray-700">
+                        <p><strong class="font-semibold">الاسم:</strong> SPIGGO IMMOBILIEN - BAU GMBH</p>
+                        <p><strong class="font-semibold">الممثل:</strong> Mr. GÜNTHER SPIEGELSBERGER</p>
+                        <p><strong class="font-semibold">المنصب:</strong> CEO</p>
+                        <p><strong class="font-semibold">البنك:</strong> DEUTSCHE BANK, Germany</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="procedures" class="mb-16 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-center mb-8 text-teal-900">الجدول الزمني والإجراءات</h2>
+            <p class="text-lg text-gray-600 text-center max-w-3xl mx-auto mb-8">
+                تتبع عملية تحويل الأموال سلسلة من الخطوات المحددة لضمان الشفافية والامتثال. يوضح هذا القسم الإجراءات الرئيسية المتفق عليها بين الطرفين من توقيع العقد إلى إتمام التحويل.
+            </p>
+            <div class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-md">
+                <ol class="relative border-r border-gray-200">
+                    <li class="mb-10 mr-4">
+                        <div class="absolute w-3 h-3 bg-gray-300 rounded-full mt-1.5 -right-1.5 border border-white"></div>
+                        <h3 class="text-lg font-semibold text-gray-900">1. توقيع العقد</h3>
+                        <p class="text-base font-normal text-gray-600">يقوم الطرفان بتنفيذ وتوقيع وختم العقد، ليصبح ملزماً تجارياً بالكامل.</p>
+                    </li>
+                    <li class="mb-10 mr-4">
+                        <div class="absolute w-3 h-3 bg-gray-300 rounded-full mt-1.5 -right-1.5 border border-white"></div>
+                        <h3 class="text-lg font-semibold text-gray-900">2. ضمان الأموال</h3>
+                        <p class="text-base font-normal text-gray-600">يضمن الطرف "أ" أن الأموال نظيفة، قانونية، وقابلة للتحويل بحرية.</p>
+                    </li>
+                    <li class="mb-10 mr-4">
+                        <div class="absolute w-3 h-3 bg-gray-300 rounded-full mt-1.5 -right-1.5 border border-white"></div>
+                        <h3 class="text-lg font-semibold text-gray-900">3. إرسال الدفعة</h3>
+                        <p class="text-base font-normal text-gray-600">بعد توقيع العقد، يرسل الطرف "أ" الدفعة مع تعليمات محددة ويزود الطرف "ب" بنسخة من إيصال التحويل.</p>
+                    </li>
+                    <li class="mr-4">
+                        <div class="absolute w-3 h-3 bg-gray-300 rounded-full mt-1.5 -right-1.5 border border-white"></div>
+                        <h3 class="text-lg font-semibold text-gray-900">4. الدفع للمستفيدين</h3>
+                        <p class="text-base font-normal text-gray-600">بعد نجاح التحويل، يقوم المستلم بالدفع للمستفيدين خلال 72 ساعة حسب ما هو محدد في خطاب ضمان الدفع.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="terms" class="scroll-mt-24">
+            <h2 class="text-3xl font-bold text-center mb-8 text-teal-900">الشروط والالتزامات الرئيسية</h2>
+             <p class="text-lg text-gray-600 text-center max-w-3xl mx-auto mb-8">
+                تحتوي الاتفاقية على العديد من البنود القانونية الهامة التي تحدد مسؤوليات وحقوق كل طرف. يوفر هذا القسم التفاعلي ملخصات للبنود الرئيسية لتسهيل الوصول إليها وفهمها. اختر أحد البنود أدناه لعرض التفاصيل.
+            </p>
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <div class="border-b border-gray-200 mb-4">
+                    <nav class="-mb-px flex flex-wrap gap-4" id="tabs-nav">
+                        <button data-tab="responsibilities" class="tab-button active whitespace-nowrap py-2 px-4 border-b-2 font-medium text-sm text-gray-500 hover:text-teal-600 hover:border-teal-300">المسؤوليات</button>
+                        <button data-tab="confidentiality" class="tab-button whitespace-nowrap py-2 px-4 border-b-2 font-medium text-sm text-gray-500 hover:text-teal-600 hover:border-teal-300">السرية</button>
+                        <button data-tab="penalty" class="tab-button whitespace-nowrap py-2 px-4 border-b-2 font-medium text-sm text-gray-500 hover:text-teal-600 hover:border-teal-300">عدم الأداء</button>
+                        <button data-tab="law" class="tab-button whitespace-nowrap py-2 px-4 border-b-2 font-medium text-sm text-gray-500 hover:text-teal-600 hover:border-teal-300">القانون والتحكيم</button>
+                    </nav>
+                </div>
+                <div id="tabs-content" class="text-gray-700 leading-relaxed">
+                    <div id="responsibilities" class="tab-content">
+                        <h4 class="font-bold text-lg mb-2">مسؤوليات الأطراف</h4>
+                        <p><strong>المستثمر (الطرف أ):</strong> يتعهد بتحويل أموال الاستثمار من مصادر قانونية ونظيفة، والإشراف على استخدام هذه الأموال في المشاريع المعتمدة.</p>
+                        <p class="mt-2"><strong>المطور (الطرف ب):</strong> يتعهد باستلام واستخدام أموال الاستثمار حصراً في الأغراض المحددة في الاتفاقية، والامتناع عن استخدامها في أي أنشطة غير قانونية. المطور لديه السلطة الكاملة لإدارة أموال الاستثمار وتوجيهها للمشاريع.</p>
+                    </div>
+                    <div id="confidentiality" class="tab-content hidden">
+                         <h4 class="font-bold text-lg mb-2">السرية وعدم الإفصاح</h4>
+                         <p>يتعهد الطرفان بالحفاظ على سرية جميع المعلومات المسجلة كملكية خاصة والتي يتم الكشف عنها خلال فترة الاتفاقية. يجب حماية هذه المعلومات بنفس درجة العناية المستخدمة لحماية معلوماتهم الخاصة، ولا يجوز استخدامها إلا في سياق تنفيذ بنود هذه الاتفاقية.</p>
+                    </div>
+                    <div id="penalty" class="tab-content hidden">
+                         <h4 class="font-bold text-lg mb-2">شرط الجزاء عند عدم الأداء</h4>
+                         <p>يحق لأي من الطرفين تقديم مطالبة في حالة إخفاق الطرف الآخر في الأداء. يجب على الطرف المتضرر إثبات مطالبته، ويتعين على الطرف المقصر تسوية الفاتورة خلال 10 أيام تقويمية. وإلا، يمكن للطرف المتضرر رفع دعوى قانونية في أي محكمة مختصة داخل الاتحاد الأوروبي.</p>
+                    </div>
+                    <div id="law" class="tab-content hidden">
+                        <h4 class="font-bold text-lg mb-2">القانون الحاكم والتحكيم</h4>
+                        <p>تخضع هذه الاتفاقية وتفسر وفقًا لقوانين سويسرا. سيتم حل أي نزاعات تنشأ عن الاتفاقية وديًا. إذا لم يكن ذلك ممكنًا، يتم اللجوء إلى التحكيم في زيورخ، سويسرا أو دورتموند، ألمانيا، ويعتبر قرار التحكيم نهائيًا وملزمًا للطرفين.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white mt-16 border-t">
+        <div class="container mx-auto px-6 py-4 text-center text-gray-500">
+            <p>&copy; 2025 تحليل اتفاقية الشراكة. تم إنشاؤه لأغراض توضيحية.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const investmentData = {
+                labels: ['الدفعة الأولى (€100K)', 'الدفعة الثانية (€1B)', 'الدفعة الثالثة (€3.9B)'],
+                datasets: [{
+                    label: 'توزيع الاستثمار',
+                    data: [100000, 1000000000, 3900000000],
+                    backgroundColor: [
+                        '#4fd1c5',
+                        '#38b2ac',
+                        '#2c7a7b',
+                    ],
+                    borderColor: '#fdfcf9',
+                    borderWidth: 4,
+                    hoverOffset: 8
+                }]
+            };
+
+            const config = {
+                type: 'doughnut',
+                data: investmentData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: 'Tajawal',
+                                    size: 14,
+                                },
+                                color: '#333'
+                            }
+                        },
+                        tooltip: {
+                            bodyFont: {
+                                family: 'Tajawal'
+                            },
+                            titleFont: {
+                                family: 'Tajawal'
+                            },
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(context.parsed);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '60%'
+                }
+            };
+
+            const ctx = document.getElementById('investmentChart').getContext('2d');
+            new Chart(ctx, config);
+
+            const tabsNav = document.getElementById('tabs-nav');
+            const tabsContent = document.getElementById('tabs-content');
+
+            tabsNav.addEventListener('click', (e) => {
+                if (e.target.classList.contains('tab-button')) {
+                    const tabId = e.target.dataset.tab;
+
+                    tabsNav.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                    e.target.classList.add('active');
+
+                    tabsContent.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+                    document.getElementById(tabId).classList.remove('hidden');
+                }
+            });
+            
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
